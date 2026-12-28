@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A.S. PAUNIĆ — Prevoz brodskih kontejnera (zemlja i inostranstvo)</title>
+  <meta name="description" content="A.S. PAUNIĆ — Pouzdan transport 20ft, 40ft i HC brodskih kontejnera u Srbiji i inostranstvu. Pozovite +381 60 1491357." />
+  <style>
+    :root {
+      --navy: #0c1f33;
+      --navy-2: #153454;
+      --accent: #e06d1b;
+      --accent-hover: #c55c12;
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --text: #1b2631;
+      --muted: #5c6b7a;
+      --border: #dde4ec;
+      --radius: 12px;
+      --shadow: 0 10px 30px rgba(12, 31, 51, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(12, 31, 51, 0.96);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      font-size: 1.15rem;
+    }
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: var(--accent);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.95rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: #dce6f0;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: #fff; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 9px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 1.5px solid rgba(255,255,255,0.35);
+    }
+    .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+
+    /* Hero */
+    .hero {
+      background:
+        linear-gradient(125deg, rgba(12, 31, 51, 0.92), rgba(21, 52, 84, 0.85)),
+        url("https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+      color: #fff;
+      padding: 84px 20px;
+    }
+    .hero-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      background: rgba(224, 109, 27, 0.2);
+      border: 1px solid rgba(224, 109, 27, 0.6);
+      color: #ffb074;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(2.1rem, 4vw, 3.25rem);
+      line-height: 1.12;
+      margin-bottom: 16px;
+      font-weight: 850;
+    }
+    .hero p {
+      color: #d7e2ec;
+      font-size: 1.08rem;
+      max-width: 58ch;
+      margin-bottom: 26px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius);
+      padding: 24px;
+      backdrop-filter: blur(6px);
+    }
+    .hero-card h2 { font-size: 1.1rem; margin-bottom: 12px; }
+    .hero-card .phone-big {
+      display: block;
+      font-size: 1.55rem;
+      font-weight: 850;
+      color: #ffb074;
+      text-decoration: none;
+      margin-bottom: 10px;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.16);
+      text-align: center;
+    }
+    .hero-stats strong { display: block; font-size: 1.25rem; }
+    .hero-stats span { font-size: 0.78rem; color: #c9d7e4; }
+
+    /* Sections */
+    section { padding: 72px 20px; }
+    .container { max-width: 1140px; margin: 0 auto; }
+    .section-head { max-width: 62ch; margin-bottom: 36px; }
+    .section-head span {
+      color: var(--accent);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      font-size: 0.82rem;
+    }
+    .section-head h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); margin-top: 6px; color: var(--navy); }
+
+    /* Pozadina sekcije Šta radimo */
+    #usluge {
+      position: relative;
+      overflow: hidden;
+      background: #f6f8fa;
+    }
+    #usluge::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("6142.jpg") center 35% / cover no-repeat;
+      filter: contrast(120%);
+      transform: scale(1.02);
+      z-index: 0;
+    }
+    #usluge::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(246, 248, 250, 0.90), rgba(246, 248, 250, 0.86));
+      z-index: 0;
+    }
+    #usluge .container {
+      position: relative;
+      z-index: 1;
+    }
+    #usluge .card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(4px);
+    }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+    .card h3 { color: var(--navy); margin-bottom: 10px; font-size: 1.18rem; }
+    .card p { color: var(--muted); font-size: 0.96rem; }
+
+    /* Containers */
+    .specs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .spec-box {
+      background: var(--navy);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .spec-box .tag {
+      display: inline-block;
+      background: var(--accent);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .spec-box ul { list-style: none; margin-top: 10px; color: #d5e1ec; font-size: 0.92rem; }
+    .spec-box li { padding: 4px 0; border-bottom: 1px dashed rgba(255,255,255,0.14); }
+
+    /* Contact & Quote */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 28px;
+      align-items: start;
+    }
+    form {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 14px;
+    }
+    label { font-size: 0.88rem; font-weight: 700; color: var(--navy); }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.95rem;
+      margin-top: 5px;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .status {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: #e8f6ee;
+      color: #155724;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    footer {
+      background: var(--navy);
+      color: #c8d6e3;
+      padding: 32px 20px;
+      text-align: center;
+      font-size: 0.92rem;
+      line-height: 1.8;
+    }
+    footer a { color: #ffb074; text-decoration: none; font-weight: 700; }
+
+    /* Mobile floating call */
+    .floating-call {
+      display: none;
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 200;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      padding: 13px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.28);
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner, .grid-3, .specs, .contact-grid, .form-row, .form-actions {
+        grid-template-columns: 1fr;
+      }
+      .nav-links { display: none; }
+      .floating-call { display: inline-flex; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="nav">
+      <a class="brand" href="#">
+        <span class="brand-badge">ASP</span>
+        <span>A.S. PAUNIĆ</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#usluge">Usluge</a></li>
+        <li><a href="#kontejneri">Kontejneri</a></li>
+        <li><a href="#relacije">Relacije</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+      <a class="btn btn-primary" href="tel:+381601491357">+381 60 1491357</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">DOMAĆI I MEĐUNARODNI TRANSPORT</span>
+        <h1>Prevoz brodskih kontejnera u zemlji i inostranstvu</h1>
+        <p>
+          <strong>A.S. PAUNIĆ</strong> obezbeđuje siguran, tačan i efikasan drumski prevoz pomorskih kontejnera
+          od luka i terminala do vašeg skladišta — širom Srbije, regiona i Evropske unije.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#kontakt">Zatraži ponudu</a>
+          <a class="btn btn-outline" href="tel:+381601491357">Pozovi dispečera</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h2>Direktan kontakt i hitni upiti</h2>
+        <a class="phone-big" href="tel:+381601491357">+381 60 1491357</a>
+        <p style="color:#dce6f0; font-size:0.92rem;">
+          Brza kalkulacija cene na osnovu tipa kontejnera, težine i relacije utovara/istovara.
+        </p>
+        <div class="hero-stats">
+          <div><strong>20′ / 40′</strong><span>Svi standardi</span></div>
+          <div><strong>SRB &amp; EU</strong><span>Pokrivenost</span></div>
+          <div><strong>24/7</strong><span>Koordinacija</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="usluge">
+    <div class="container">
+      <div class="section-head">
+        <span>Šta radimo</span>
+        <h2>Kompletna kontejnerska logistika</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Prevoz iz luka i terminala</h3>
+          <p>Preuzimanje i isporuka kontejnera sa rečnih i morskih terminala (npr. Kopar, Rijeka, Solun, Beograd) uz poštovanje slobodnih dana (demurrage/detention).</p>
+        </div>
+        <div class="card">
+          <h3>Međunarodni drumski transport</h3>
+          <p>Redovne ture između Srbije, zemalja CEFTA regiona i EU uz svu potrebnu prateću transportnu dokumentaciju.</p>
+        </div>
+        <div class="card">
+          <h3>Pozicioniranje i povrat praznih</h3>
+          <p>Organizacija utovara na adresi klijenta, pretovar i pravovremeno vraćanje praznih kontejnera na depo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontejneri" style="background:#eef2f6;">
+    <div class="container">
+      <div class="section-head">
+        <span>Oprema</span>
+        <h2>Tipovi kontejnera u transportu</h2>
+      </div>
+      <div class="specs">
+        <div class="spec-box">
+          <span class="tag">20ft DV</span>
+          <h3>Standardni 20 stopa</h3>
+          <ul>
+            <li>Dužina: ~6,06 m</li>
+            <li>Idealno za teže terete</li>
+            <li>Domaći i međunarodni pravci</li>
+          </ul>
+        </div>
+        <div class="spec-box">
+          <span class="tag">40ft DV</span>
+          <h3>Standardni 40 stopa</h3>
+          <ul>
+            <li>Dužina: ~12,19 m</li>
+            <li>Veća zapremina za paletizovanu robu</li>
+            <li>Direktna isporuka do rampe</li>
+          </ul>
+        </div>
+        <div class="spec-box">
+          <span class="tag">40ft HC</span>
+          <h3>High Cube kontejneri</h3>
+          <ul>
+            <li>Povećana visina (~2,89 m)</li>
+            <li>Maksimalan kapacitet za lake terete</li>
+            <li>Praćenje rokova terminala</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="relacije">
+    <div class="container">
+      <div class="section-head">
+        <span>Pokrivenost</span>
+        <h2>Zemlja i inostranstvo</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Srbija</h3>
+          <p>Beograd, Novi Sad, Niš, Kragujevac, Subotica i industrijske zone širom zemlje.</p>
+        </div>
+        <div class="card">
+          <h3>Region i luke</h3>
+          <p>Kopar, Rijeka, Solun, Bar, kao i relacije ka Hrvatskoj, Sloveniji, BiH i Crnoj Gori.</p>
+        </div>
+        <div class="card">
+          <h3>Evropska unija</h3>
+          <p>Mađarska, Austrija, Nemačka, Italija, Bugarska, Rumunija i ostale evropske destinacije.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt" style="background:#eef2f6;">
+    <div class="container">
+      <div class="section-head">
+        <span>Upit za prevoz</span>
+        <h2>Zatražite ponudu u par koraka</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="card">
+          <h3>A.S. PAUNIĆ</h3>
+          <p style="margin-bottom:14px;">Za hitne termine, provere slobodnih vozila i tačnu kalkulaciju pozovite direktno:</p>
+          <p><strong>Telefon:</strong> <a href="tel:+381601491357" style="color:var(--accent); font-weight:800;">+381 60 1491357</a></p>
+          <p style="margin-top:8px;"><strong>E-mail:</strong> <a href="mailto:aleksapaunic@gmail.com" style="color:var(--navy); font-weight:700;">aleksapaunic@gmail.com</a></p>
+          <p style="margin-top:8px;"><strong>Adresa:</strong> Kosmajska 29b, 11450 Sopot</p>
+          <p style="margin-top:8px;"><strong>PIB:</strong> 113698272 &nbsp;|&nbsp; <strong>MB:</strong> 67013301</p>
+
+          <div style="margin-top:16px; border-radius:10px; overflow:hidden; border:1px solid var(--border);">
+            <iframe
+              title="Mapa — A.S. PAUNIĆ, Kosmajska 29b, 11450 Sopot"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=20.555%2C44.505%2C20.595%2C44.535&amp;layer=mapnik"
+              style="width:100%; height:230px; border:0; display:block;"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+
+          <p style="margin-top:10px; font-size:0.88rem;">
+            <a
+              href="https://www.google.com/maps/search/?api=1&amp;query=Kosmajska+29b,+11450+Sopot,+Serbia"
+              target="_blank"
+              rel="noopener noreferrer"
+              style="color:var(--accent); font-weight:700; text-decoration:none;"
+            >
+              Otvori u Google Maps →
+            </a>
+          </p>
+        </div>
+
+        <form id="quoteForm">
+          <div class="form-row">
+            <label>Ime i prezime / Firma
+              <input type="text" name="name" required placeholder="npr. Marko Petrović d.o.o." />
+            </label>
+            <label>Telefon ili e-mail
+              <input type="text" name="contact" required placeholder="+381 6x xxx xxxx" />
+            </label>
+          </div>
+          <div class="form-row">
+            <label>Relacija (od – do)
+              <input type="text" name="route" required placeholder="npr. Luka Kopar – Beograd" />
+            </label>
+            <label>Tip kontejnera
+              <select name="container">
+                <option>20ft Standard</option>
+                <option>40ft Standard</option>
+                <option>40ft High Cube</option>
+                <option>Poseban / ostalo</option>
+              </select>
+            </label>
+          </div>
+          <label>Napomena (težina, datum, carina)
+            <textarea name="notes" rows="3" placeholder="Bruto težina, željeni datum preuzimanja..."></textarea>
+          </label>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">WhatsApp</button>
+            <a class="btn btn-outline" id="viberBtn" href="viber://chat?number=%2B381601491357" style="color:var(--navy); border-color:var(--border);">
+              Viber
+            </a>
+            <a class="btn btn-outline" id="mailtoBtn" href="mailto:aleksapaunic@gmail.com" style="color:var(--navy); border-color:var(--border);">
+              E-mail
+            </a>
+          </div>
+          <div class="status" id="formStatus"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>
+      <strong>A.S. PAUNIĆ</strong> • Kosmajska 29b, 11450 Sopot • PIB: 113698272 • MB: 67013301<br />
+      Tel: <a href="tel:+381601491357">+381 60 1491357</a> • E-mail: <a href="mailto:aleksapaunic@gmail.com">aleksapaunic@gmail.com</a>
+    </p>
+  </footer>
+
+  <a class="floating-call" href="tel:+381601491357">Pozovi: +381 60 1491357</a>
+
+  <script>
+    const PHONE_E164 = "+381601491357";
+    const WHATSAPP_PHONE = "381601491357";
+    const COMPANY_EMAIL = "aleksapaunic@gmail.com";
+
+    const form = document.getElementById("quoteForm");
+    const viberBtn = document.getElementById("viberBtn");
+    const mailtoBtn = document.getElementById("mailtoBtn");
+    const statusEl = document.getElementById("formStatus");
+
+    function buildQuotePayload() {
+      const data = new FormData(form);
+      const name = (data.get("name") || "").toString().trim() || "-";
+      const contact = (data.get("contact") || "").toString().trim() || "-";
+      const route = (data.get("route") || "").toString().trim() || "-";
+      const container = (data.get("container") || "").toString().trim() || "-";
+      const notes = (data.get("notes") || "").toString().trim() || "-";
+
+      const subject = `Upit za prevoz kontejnera — ${route} (${name})`;
+      const body = [
+        "Novi upit za prevoz — A.S. PAUNIĆ",
+        `Klijent / Firma: ${name}`,
+        `Kontakt: ${contact}`,
+        `Relacija: ${route}`,
+        `Tip kontejnera: ${container}`,
+        `Napomena: ${notes}`
+      ].join("\n");
+
+      return { subject, body };
+    }
+
+    function syncContactLinks() {
+      const { subject, body } = buildQuotePayload();
+
+      const mailtoUrl =
+        `mailto:${encodeURIComponent(COMPANY_EMAIL)}` +
+        `?subject=${encodeURIComponent(subject)}` +
+        `&body=${encodeURIComponent(body)}`;
+      mailtoBtn.href = mailtoUrl;
+
+      const viberUrl =
+        `viber://chat?number=${encodeURIComponent(PHONE_E164)}` +
+        `&draft=${encodeURIComponent(body)}`;
+      viberBtn.href = viberUrl;
+
+      return { mailtoUrl, viberUrl };
+    }
+
+    form.addEventListener("input", syncContactLinks);
+    form.addEventListener("change", syncContactLinks);
+    syncContactLinks();
+
+    viberBtn.addEventListener("click", () => {
+      const { body } = buildQuotePayload();
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(body).catch(() => {});
+      }
+      statusEl.style.display = "block";
+      statusEl.innerHTML =
+        `Otvara se Viber za <strong>+381 60 1491357</strong>. ` +
+        `Tekst upita je kopiran u clipboard za slučaj da ga treba nalepiti u čat.`;
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const { body } = buildQuotePayload();
+      const { mailtoUrl } = syncContactLinks();
+      const whatsappUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(body)}`;
+
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+
+      statusEl.style.display = "block";
+      statusEl.innerHTML =
+        `WhatsApp poruka je otvorena za <strong>+381 60 1491357</strong>. ` +
+        `Mailto link je spreman: <a href="${mailtoUrl}" style="color:inherit;text-decoration:underline;">otvori e-mail klijent</a>.`;
+    });
+  </script>
+</body>
+</html>
